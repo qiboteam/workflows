@@ -26,6 +26,11 @@ on:
         required: false
         type: boolean
         default: false
+      analyze:
+        description: "Run the analyze job (lint/type checks)"
+        required: false
+        type: boolean
+        default: true
     secrets:
       codecov_token:
         required: false
@@ -43,6 +48,7 @@ concurrency:
 
 jobs:
   analyze:
+    if: ${{ inputs.analyze }}
     runs-on: ${{ inputs.os }}
 
     steps:

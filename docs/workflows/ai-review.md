@@ -37,7 +37,7 @@ on:
 jobs:
   ai-review:
     if: contains(github.event.pull_request.labels.*.name, 'run-qibot')
-    uses: qiboteam/workflows/.github/workflows/ai-review.yml@uv
+    uses: qiboteam/workflows/.github/workflows/ai-review.yml@v3
     with:
       # Number of the pull request to review.
       # Mandatory input

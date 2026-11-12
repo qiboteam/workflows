@@ -53,12 +53,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
-      - uses: qiboteam/workflows/actions/uv/setup@uv
+      - uses: qiboteam/workflows/actions/uv/setup@v3
         with:
           python-version: ${{ inputs.python-version }}
       - name: Install project
-        run: uv sync ${{ inputs.uv-extras }}
-      - uses: qiboteam/workflows/actions/uv/analyze@uv
+        run: uv sync --locked ${{ inputs.uv-extras }}
+      - uses: qiboteam/workflows/actions/uv/analyze@v3
         with:
           types: ${{ inputs.types }}
 
@@ -67,12 +67,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
-      - uses: qiboteam/workflows/actions/uv/setup@uv
+      - uses: qiboteam/workflows/actions/uv/setup@v3
         with:
           python-version: ${{ inputs.python-version }}
       - name: Install project
-        run: uv sync ${{ inputs.uv-extras }}
-      - uses: qiboteam/workflows/actions/uv/test@uv
+        run: uv sync --locked ${{ inputs.uv-extras }}
+      - uses: qiboteam/workflows/actions/uv/test@v3
         with:
           doctests: ${{ toJSON(inputs.doctests) }}
           codecov_token: ${{ secrets.codecov_token }}

@@ -28,15 +28,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: qiboteam/workflows/actions/uv/setup@uv
+      - uses: qiboteam/workflows/actions/uv/setup@v3
         with:
           python-version: ${{ inputs.python-version }}
       - name: Install project
-        run: uv sync ${{ inputs.uv-extras }}
+        run: uv sync --locked ${{ inputs.uv-extras }}
       - name: Install dependencies and compile the documentation
         run: |
           sudo apt install pandoc
-          uv run --no-dev --with poethepoet poe docs
+          uv run --no-sync --with poethepoet poe docs
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

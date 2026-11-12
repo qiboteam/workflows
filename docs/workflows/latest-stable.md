@@ -5,7 +5,7 @@ This workflow deploys the `latest` and `stable` sphinx documentations and publis
 ## Usage
 
 ```yaml
-uses: qiboteam/workflows/.github/workflows/latest-stable.yml@uv
+uses: qiboteam/workflows/.github/workflows/latest-stable.yml@v3
 with:
   # The python version to be installed.
   # Mandatory input

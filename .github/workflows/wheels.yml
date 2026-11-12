@@ -13,16 +13,8 @@ on:
         required: false
         type: boolean
         default: false
-      uv-extras:
-        required: false
-        type: string
-        default: ""
-      doctest:
-        required: false
-        type: boolean
-        default: false
     secrets:
-      PYPI-TOKEN:
+      PYPI_TOKEN:
         required: false
 
 # Cancel superseded runs: a new push to the same branch/PR cancels older runs.
@@ -40,11 +32,9 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v6
-      - uses: qiboteam/workflows/actions/uv/setup@uv
+      - uses: qiboteam/workflows/actions/uv/setup@v3
         with:
           python-version: ${{ inputs.python-version }}
-      - name: Install project
-        run: uv sync ${{ inputs.uv-extras }}
       - name: Package the distribution
         run: |
           # package the pure python wheel

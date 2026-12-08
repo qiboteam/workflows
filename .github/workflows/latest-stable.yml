@@ -114,6 +114,20 @@ jobs:
           cd new_docs
           tar -czvf latest.tar.gz ./latest
           tar -czvf stable.tar.gz ./stable
+      - name: generate the root redirect
+        run: |
+          cat > new_docs/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <meta charset="utf-8">
+              <meta http-equiv="refresh" content="0; url=stable/">
+              <script>location.replace("stable/");</script>
+              <title>Redirecting…</title>
+            </head>
+            <body><a href="stable/">Go to the stable documentation</a></body>
+          </html>
+          EOF
       # TODO: use the matrix of versions we want to implement
       - name: Upload latest artifact
         uses: actions/upload-pages-artifact@v5
